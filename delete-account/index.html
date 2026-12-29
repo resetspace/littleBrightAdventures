@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Request deletion of your LittleBright Adventures parent account and its data, without reinstalling the app."><title>Delete Account | LittleBright Adventures</title><link rel="stylesheet" href="../styles.css"></head><body><header class="top"><nav class="wrap nav" aria-label="Main"><a class="logo" href="../">✦ Little<span>Bright</span> Adventures</a><div class="links"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Service</a><a href="../delete-account/" aria-current="page">Delete Account</a></div></nav></header>
+<main class="wrap">
+<section class="hero"><span class="pill">For parents &amp; guardians</span><h1>Delete your account</h1><p class="intro">Ask us to delete your LittleBright Adventures parent account and the data linked to it. You don't need to have the app installed.</p></section>
+<article class="content">
+
+<div class="note"><strong>Have a subscription?</strong> Deleting your account does not cancel it. Cancel it separately in <a href="https://support.apple.com/en-us/118428">Apple App Store</a> or <a href="https://support.google.com/googleplay/answer/7018481">Google Play</a> to stop future charges.</div>
+
+<h2>Request deletion</h2>
+<p>Fill in this form to prepare an email to our support team, then press Send in your email app. Please send it from the email address you use for your parent account, so we can verify the request.</p>
+
+<form id="delete-form" class="form" hidden>
+<label for="account-email">Parent account email</label>
+<input id="account-email" type="email" autocomplete="email" required>
+<label for="details">Anything else we should know? <span class="small">(optional)</span></label>
+<textarea id="details" rows="3" maxlength="500" aria-describedby="details-hint"></textarea>
+<p id="details-hint" class="small">Please don't include passwords, payment details or your child's full name.</p>
+<label class="check"><input id="confirm" type="checkbox" required><span>I am the parent or guardian who owns this account, and I understand that deletion is permanent.</span></label>
+<button class="btn" type="submit">Prepare deletion email</button>
+</form>
+
+<section id="result" class="note" tabindex="-1" aria-labelledby="result-title" hidden>
+<strong id="result-title">One more step: send the email</strong>
+<p>Your email app should have opened with the request filled in. We won't receive it until you press Send.</p>
+<p>If nothing opened, copy this message and email it to <a class="value" href="mailto:noreply@littlebrightadventures.com">noreply@littlebrightadventures.com</a> with the subject “Delete my account – LittleBright Adventures”.</p>
+<textarea id="message" rows="9" readonly aria-label="Deletion request message"></textarea>
+<button id="copy" class="btn" type="button">Copy message</button> <span id="copy-status" role="status"></span>
+</section>
+
+<h3>Prefer to write to us yourself?</h3>
+<p>Email <a class="value" href="mailto:noreply@littlebrightadventures.com?subject=Delete%20my%20account%20%E2%80%93%20LittleBright%20Adventures">noreply@littlebrightadventures.com</a> from your parent account email address and ask us to delete your LittleBright Adventures account.</p>
+
+<h2>What happens next</h2>
+<ol><li>We verify that the request comes from the account owner. We may reply to ask for more information, but we will never ask for your password.</li><li>We process verified requests within 30 days, or sooner where the law requires it.</li></ol>
+
+<h2>What is deleted</h2>
+<ul><li>Your parent account, including its email address and sign-in details</li><li>Child profiles linked to the account</li><li>Learning progress and other associated data synced to the cloud</li></ul>
+
+<h2>What may remain</h2>
+<ul><li><strong>Transaction records:</strong> some may be kept where needed for legal, regulatory or accounting obligations. Apple and Google also keep their own purchase records.</li><li><strong>Secure backups:</strong> leftover copies may remain temporarily until they are removed under the backup retention schedule.</li><li><strong>Data on your devices:</strong> we can't remove this remotely. If the app is still installed, uninstall it to remove its local data. Copies may also exist in your own device backups.</li></ul>
+
+<p>To delete only some data, such as one child's profile, and keep your account, email us at the address above. For more about how we handle data, see our <a href="../privacy/">Privacy Policy</a>.</p>
+</article></main>
+<footer><div class="wrap">© LittleBright Adventures · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../delete-account/">Delete Account</a><p class="small">Legal documents for the LittleBright Adventures learning app.</p></div></footer>
+<script>
+(function () {
+  var SUPPORT_EMAIL = 'noreply@littlebrightadventures.com';
+  var SUBJECT = 'Delete my account – LittleBright Adventures';
+  var byId = function (id) { return document.getElementById(id); };
+  var form = byId('delete-form'), result = byId('result'), message = byId('message'), status = byId('copy-status');
+
+  form.hidden = false; // Without JavaScript, only the direct email instructions show.
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var details = byId('details').value.trim();
+    message.value = [
+      'Please delete my LittleBright Adventures parent account and its associated data.',
+      '',
+      'Parent account email: ' + byId('account-email').value.trim()
+    ].concat(details ? ['', 'Additional information:', details] : [], [
+      '',
+      'I confirm that I am the parent or guardian who owns this account, and I understand that deletion is permanent.'
+    ]).join('\n');
+    status.textContent = '';
+    result.hidden = false;
+    result.focus();
+    window.location.href = 'mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent(SUBJECT) +
+      '&body=' + encodeURIComponent(message.value.replace(/\n/g, '\r\n'));
+  });
+
+  byId('copy').addEventListener('click', function () {
+    var fallback = function () {
+      message.focus();
+      message.select();
+      status.textContent = 'Message selected. Copy it from the box above.';
+    };
+    if (!navigator.clipboard) return fallback();
+    navigator.clipboard.writeText(message.value).then(function () { status.textContent = 'Copied.'; }, fallback);
+  });
+}());
+</script></body></html>

@@ -8,12 +8,13 @@ This is a **draft**, not final legal advice. It deliberately contains visible `[
 index.html                  # small homepage
 privacy/index.html          # Privacy Policy -> /privacy/
 terms/index.html            # Terms of Service -> /terms/
+delete-account/index.html   # Account deletion request -> /delete-account/
 styles.css                  # self-contained responsive design
 .nojekyll                   # prevents Jekyll processing
 README.md                   # this document
 ```
 
-The pages are static; no JavaScript, tracking scripts, cookies, external assets, or build tool is used by this website.
+The pages are static. Only the Delete Account page uses JavaScript: a small inline script that prepares an email in the parent's own email app (no form data is sent to a server). To change the support address, update every occurrence in `delete-account/index.html`. No tracking scripts, cookies, external assets, or build tools are used by this website.
 
 ## Publishing steps — simplest route (no purchased domain)
 
