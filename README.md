@@ -14,7 +14,7 @@ styles.css                  # self-contained responsive design
 README.md                   # this document
 ```
 
-The pages are static. Only the Delete Account page uses JavaScript: a small inline script that prepares an email in the parent's own email app (no form data is sent to a server). To change the support address, update every occurrence in `delete-account/index.html`. No tracking scripts, cookies, external assets, or build tools are used by this website.
+The pages are static. Only the Delete Account page uses JavaScript: a small inline script that prepares an email in the parent's own email app (no form data is sent to a server). When `styles.css` changes, increase the `?v=` number in the pages that link to it, so browsers don't pair a new page with an old cached stylesheet. To change the support address, update every occurrence in `delete-account/index.html`. No tracking scripts, cookies, external assets, or build tools are used by this website.
 
 ## Publishing steps — simplest route (no purchased domain)
 
